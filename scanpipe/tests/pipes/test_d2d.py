@@ -1559,6 +1559,10 @@ class ScanPipeD2DPipesTest(TestCase):
         )
         make_resource_directory(self.project1, "package.jar-extract/")
         make_resource_file(self.project1, "package.jar-extract/foo.class")
+        # Sibling paths sharing the archive prefix must not be included
+        make_resource_file(self.project1, "package.jar2", is_archive=True)
+        make_resource_directory(self.project1, "package.jar-backup/")
+        make_resource_file(self.project1, "package.jar-backup/bar.class")
 
         directory_resource = make_resource_directory(self.project1, "directory1")
         make_resource_file(self.project1, "directory1/foo.txt")
